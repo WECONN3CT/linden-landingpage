@@ -197,7 +197,7 @@
 
       if (stackEl) {
         var sr = stackEl.getBoundingClientRect();
-        root.classList.toggle('in-stack', sr.top <= 1 && sr.bottom >= vh - 1);
+        root.classList.toggle('in-stack', sr.top <= 1 && sr.bottom >= vh * 0.4);
       }
 
       if (!reduce && backdrop) {

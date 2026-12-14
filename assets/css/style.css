@@ -208,16 +208,19 @@ h2 .muted,h3 .muted{display:block;color:var(--gold)}
   filter:blur(22px) brightness(.42) saturate(.85);transform:translate3d(0,var(--py,0px),0) scale(1.12);will-change:transform}
 .people-head{margin-bottom:0}
 .stack{position:relative}
-.person{position:sticky;top:0;height:100svh}
-.person-card{position:relative;height:100%;overflow:hidden;background:var(--s1);isolation:isolate;transform-origin:50% 0;
-  transform:scale(calc(1 - var(--p,0) * .07));filter:brightness(calc(1 - var(--p,0) * .55));border-radius:calc(var(--p,0) * 28px)}
+.person{position:sticky;top:0;height:100svh;padding:calc(12px + var(--i,0) * 10px) 12px 0}
+.person:nth-child(2){--i:1}
+.person:nth-child(3){--i:2}
+.person-card{position:relative;height:calc(100svh - 44px);overflow:hidden;background:var(--s1);isolation:isolate;transform-origin:50% 0;
+  border:1px solid rgba(255,255,255,.14);border-radius:26px;box-shadow:0 -10px 40px rgba(0,0,0,.55);
+  transform:scale(calc(1 - var(--p,0) * .06));filter:brightness(calc(1 - var(--p,0) * .5))}
 .person-bg{display:none}
 .person-photo{position:absolute;inset:0;margin:0}
 .person-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
 .person-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,11,11,.45),rgba(11,11,11,0) 22%,rgba(11,11,11,0) 55%,rgba(11,11,11,.55))}
-.person-year{position:absolute;z-index:1;top:calc(74px + env(safe-area-inset-top));right:var(--pad);font-family:var(--num);font-weight:800;font-size:clamp(64px,19vw,96px);line-height:.8;
+.person-year{position:absolute;z-index:1;top:22px;right:var(--pad);font-family:var(--num);font-weight:800;font-size:clamp(64px,19vw,96px);line-height:.8;
   color:transparent;-webkit-text-stroke:1.5px var(--gold);filter:drop-shadow(0 2px 12px rgba(0,0,0,.5))}
-.person-info{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:calc(92px + env(safe-area-inset-bottom));padding:20px 20px 22px;border-radius:22px;
+.person-info{position:absolute;z-index:2;left:14px;right:14px;bottom:14px;padding:20px 20px 22px;border-radius:22px;
   background:rgba(14,14,14,.38);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:saturate(1.3) blur(16px);backdrop-filter:saturate(1.3) blur(16px)}
 .person-meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .person-count{font-family:var(--num);font-weight:800;font-size:15px;letter-spacing:.08em;color:rgba(255,255,255,.6)}
@@ -226,8 +229,8 @@ h2 .muted,h3 .muted{display:block;color:var(--gold)}
 .person h3{font-size:clamp(30px,8.6vw,40px);margin:14px 0 8px}
 .person-info p:last-child{color:#E6E2DA;font-size:16px;line-height:1.5}
 @media (min-width:900px){
-  .person{padding:96px max(var(--pad),calc((100% - 1160px)/2)) 28px}
-  .person-card{border-radius:calc(32px - var(--p,0) * 4px);display:flex;align-items:flex-end;border:1px solid var(--line);--photo-w:calc((100svh - 124px) * .6667)}
+  .person{padding:calc(28px + var(--i,0) * 16px) max(var(--pad),calc((100% - 1160px)/2)) 0}
+  .person-card{height:calc(100svh - 88px);border-radius:32px;display:flex;align-items:flex-end;border:1px solid var(--line);--photo-w:calc((100svh - 88px) * .6667)}
   .person-bg{display:block;position:absolute;z-index:-1;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(40px) brightness(.38) saturate(1.2)}
   .person-photo{inset:0 0 0 auto;width:var(--photo-w);height:100%}
   .person-photo::after{background:linear-gradient(90deg,rgba(11,11,11,.35),rgba(11,11,11,0) 30%)}
@@ -238,22 +241,20 @@ h2 .muted,h3 .muted{display:block;color:var(--gold)}
 }
 
 /* ---------- Zitat ---------- */
-.thanks{padding:clamp(80px,12vw,170px) 0}
-.thanks .wrap{display:grid;gap:44px}
-.thanks-photo{margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--s1)}
-.thanks-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
-.quote{margin:0}
+.thanks{padding:clamp(64px,10vw,140px) 0 0;overflow-x:clip}
+.hutwurf{position:relative;margin:0 auto;max-width:760px;text-align:center;display:grid;justify-items:center}
+.hw-hut{width:clamp(70px,20vw,120px);height:auto;margin:0 0 clamp(18px,4vw,34px) -6%;
+  filter:brightness(2.1) contrast(1.1) drop-shadow(0 0 1px rgba(255,255,255,.5)) drop-shadow(0 0 22px rgba(232,195,106,.55));animation:hutflug 5s ease-in-out infinite}
+@keyframes hutflug{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-14px) rotate(6deg)}}
 .quote blockquote{margin:0}
-.words{font-size:clamp(26px,3.6vw,46px);line-height:1.22;letter-spacing:-.03em;font-weight:600;text-wrap:pretty}
+.words{font-size:clamp(23px,3.4vw,40px);line-height:1.25;letter-spacing:-.025em;font-weight:600;text-wrap:balance}
 .words .w{color:rgba(245,243,238,.18);transition:color .35s ease}
 .words .w.lit{color:var(--ink)}
-.quote figcaption{display:flex;align-items:center;gap:12px;margin-top:30px;font-weight:600;color:var(--gold)}
-.quote figcaption img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:1.5px solid var(--gold)}
-@media (min-width:900px){
-  .thanks .wrap{grid-template-columns:minmax(0,4fr) minmax(0,6fr);align-items:start;gap:clamp(56px,7vw,110px)}
-  .thanks-photo{position:sticky;top:110px}
-  .quote{padding-top:40px}
-}
+.quote figcaption{margin-top:22px;font-weight:600;color:var(--gold);font-size:17px}
+.hw-people{position:relative;width:min(118%,820px);margin-top:clamp(-10px,-2vw,0px)}
+.hw-people::before{content:"";position:absolute;z-index:-1;left:50%;top:8%;width:110%;height:90%;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(232,195,106,.20),rgba(232,195,106,.06) 55%,transparent)}
+.hw-people img{display:block;width:100%;height:auto}
 
 /* ---------- Was ändert sich: Bento ---------- */
 .change{position:relative;isolation:isolate;overflow-x:clip;padding:clamp(40px,6vw,80px) 0 clamp(72px,10vw,140px)}
@@ -360,6 +361,7 @@ h2 .muted,h3 .muted{display:block;color:var(--gold)}
   .js .reveal{opacity:1;transform:none}
   .words .w{color:var(--ink)}
   .person-card{transform:none;filter:none}
+  .hw-hut{animation:none}
 }
 
 /* ---------- Rechtliche Seiten ---------- */
