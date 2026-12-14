@@ -248,6 +248,18 @@ h2 .muted{display:block}
 .handover small{font-size:13.5px;color:var(--muted)}
 .handover .arrow{padding-left:11px;color:var(--gold)}
 .b-ic{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;color:var(--gold);background:rgba(232,195,106,.1);border:1px solid rgba(232,195,106,.28)}
+.b-team h3{margin-top:0}
+.b-team h3 .muted{display:block}
+.duo{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px}
+.duo li{display:flex;align-items:center;gap:14px}
+.duo img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:1.5px solid var(--line2)}
+.duo li:first-child img{border-color:var(--gold)}
+.duo span{display:grid;line-height:1.3}
+.duo b{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:17px}
+.duo .n{white-space:nowrap}
+.duo em{font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--gold);color:#111}
+.duo em.known{background:rgba(255,255,255,.12);color:var(--soft)}
+.duo small{font-size:14.5px;color:var(--muted)}
 .faces{display:flex}
 .faces img{width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--s1);box-shadow:0 0 0 1.5px var(--gold)}
 .faces img+img{margin-left:-14px}
