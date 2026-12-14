@@ -403,3 +403,4 @@ html.in-stack .topbar,html.in-stack .dock{opacity:0;visibility:hidden;pointer-ev
   .person-meta{justify-content:center;gap:14px}
   .person-count{display:none}
 }
+.nobr{white-space:nowrap}
