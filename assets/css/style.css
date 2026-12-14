@@ -35,7 +35,7 @@ button{font:inherit;color:inherit}
 .skip:focus{top:12px}
 .muted{color:var(--muted)}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:16px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.eyebrow::before{content:"";width:22px;height:1.5px;background:currentColor}
+.eyebrow::before{content:"";flex:none;width:20px;height:8px;border-radius:2px;background:linear-gradient(90deg,#e30613 0 25%,#ffd500 25% 50%,#0090d4 50% 75%,#76b82a 75%)}
 .shine{font-style:normal;background:linear-gradient(100deg,var(--gold) 0%,var(--gold2) 45%,var(--gold) 60%,#C9A24E 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out infinite}
 @keyframes shine{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
 
@@ -118,7 +118,7 @@ h2 .muted,h3 .muted{display:block;color:var(--gold)}
 .wz-left{left:calc(clamp(300px,62vw,620px) * -.42)}
 
 /* ---------- Videogruß ---------- */
-.greeting{position:relative;isolation:isolate;overflow-x:clip;padding:clamp(72px,11vw,150px) 0 clamp(56px,8vw,110px)}
+.greeting{position:relative;isolation:isolate;overflow-x:clip;padding:clamp(72px,11vw,150px) 0 clamp(24px,4vw,56px)}
 .greeting-grid{display:grid;gap:44px}
 .statement{margin-top:26px;font-size:clamp(22px,3vw,34px);line-height:1.25;letter-spacing:-.025em;font-weight:600;color:var(--ink);max-width:26ch}
 .statement strong{color:var(--ink);font-weight:700}
@@ -146,12 +146,10 @@ h2 .muted,h3 .muted{display:block;color:var(--gold)}
 .video-label small{font-size:13.5px;opacity:.8}
 @media (max-width:899px){
   .sec-head,.people-head{text-align:center}
-  .sec-head .eyebrow::after,.people-head .eyebrow::after{content:"";width:22px;height:1.5px;background:currentColor}
-  .sec-lead{margin-inline:auto}
+  .sec-lead,.people-lead{margin-inline:auto}
   .greeting-text{text-align:center;container-type:inline-size}
   #gruss-h{white-space:nowrap;font-size:min(7.9cqi,44px)}
   #gruss-h .muted{display:inline}
-  .greeting-text .eyebrow::after{content:"";width:22px;height:1.5px;background:currentColor}
   .greeting .statement{max-width:none;margin-inline:auto}
   .greeting-hint{max-width:34ch;margin-inline:auto}
 }
@@ -200,7 +198,10 @@ h2 .muted,h3 .muted{display:block;color:var(--gold)}
 }
 
 /* ---------- Menschen: Karten schieben sich übereinander ---------- */
-.people{padding-top:clamp(56px,8vw,110px)}
+.people{position:relative;isolation:isolate;padding-top:clamp(40px,6vw,80px)}
+.people::before{content:"";position:absolute;z-index:-1;left:50%;top:0;width:min(900px,120vw);height:520px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(226,184,92,.16),transparent);pointer-events:none}
+.people-lead{margin-top:18px;max-width:46ch;font-size:clamp(17px,1.6vw,20px);line-height:1.55;color:var(--soft)}
+.people-lead b{color:var(--ink);font-weight:600}
 .people-head{margin-bottom:clamp(28px,4vw,48px)}
 .stack{position:relative}
 .person{position:sticky;top:0;height:100svh}
@@ -384,3 +385,9 @@ h2 .muted,h3 .muted{display:block;color:var(--gold)}
 .legal-page .foot{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
 
 h2 .line{display:block}
+@media (min-width:900px){
+  .people-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(40px,6vw,96px);align-items:end}
+  .people-head .eyebrow{grid-column:1/-1;justify-self:start}
+  .people-lead{margin:0 0 10px;justify-self:end}
+  .people::before{left:30%}
+}
