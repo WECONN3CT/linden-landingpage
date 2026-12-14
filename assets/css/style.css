@@ -262,8 +262,8 @@ h2 .muted,h3 .muted{display:block;color:var(--gold)}
 .b h3{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.03em;margin:18px 0 10px}
 .b-text{color:var(--soft);font-size:16.5px;line-height:1.5}
 .b-label{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.b-date{container-type:inline-size;--big-k:27;background:radial-gradient(120% 90% at 100% 0%,rgba(232,195,106,.18),transparent 60%),var(--s1)}
-.b-big{margin:10px 0 22px;font-family:var(--num);font-weight:800;font-size:min(var(--big-k) * 1cqi,150px);white-space:nowrap;line-height:.84;letter-spacing:-.005em;
+.b-date{container-type:inline-size;--big-k:15.5;background:radial-gradient(120% 90% at 100% 0%,rgba(232,195,106,.18),transparent 60%),var(--s1)}
+.b-big{margin:8px 0 24px;font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:min(var(--big-k) * 1cqi,76px);white-space:nowrap;line-height:.84;letter-spacing:-.005em;
   background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#B58E3E);-webkit-background-clip:text;background-clip:text;color:transparent}
 .handover{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:6px}
 .handover li{display:flex;align-items:center;gap:12px}
