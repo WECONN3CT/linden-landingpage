@@ -313,7 +313,8 @@ h2 .muted,h3 .muted{display:block;color:var(--gold)}
 .tile-face{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold)}
 .tile b{font-size:clamp(30px,5vw,48px);font-weight:700;letter-spacing:-.04em;line-height:1}
 .tile-mail b{font-size:clamp(21px,2.4vw,28px);letter-spacing:-.02em;overflow-wrap:anywhere}
-.tile-save b{font-size:clamp(24px,2.8vw,32px);letter-spacing:-.03em}
+.tile-save{container-type:inline-size}
+.tile-save b{font-size:min(32px,8.3cqi);letter-spacing:-.03em}
 .tile-save b span{display:block;margin-top:4px;font-size:.62em;font-weight:600;color:var(--muted);letter-spacing:-.01em}
 .tile-arrow{position:absolute;top:22px;right:22px;transition:transform .3s var(--ease)}
 .tile:hover .tile-arrow{transform:translate(3px,-3px)}
