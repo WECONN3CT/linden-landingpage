@@ -123,9 +123,9 @@ button{font:inherit;color:inherit}
   .story::after{background:linear-gradient(rgba(11,11,11,0) 55%,rgba(11,11,11,.55))}
   .story-ui{padding-top:14px}
   .story-tools{top:58px}
-  .hero-copy{grid-column:1;grid-row:1;padding:0;gap:26px}
+  .hero-copy{grid-column:1;grid-row:1;padding:0;gap:26px;container-type:inline-size}
   .is-playing .hero-copy,.is-paused .hero-copy{opacity:1;transform:none;pointer-events:auto}
-  .hero h1{font-size:clamp(72px,7.6vw,128px);max-width:9ch}
+  .hero h1{font-size:clamp(56px,6vw,112px);font-size:min(11.8cqi,128px);max-width:9ch}
   .hero-sub{font-size:18px}
   .is-playing .topbar,.is-paused .topbar{opacity:1;transform:none;pointer-events:auto}
   .scroll-cue{display:none}
