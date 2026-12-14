@@ -176,6 +176,8 @@
      5. Personen-Karten: die untere tritt zurück, wenn die nächste darüber gleitet
      ========================================================= */
   var persons = Array.prototype.slice.call(document.querySelectorAll('.person'));
+  var backdrop = document.querySelector('.people-backdrop img');
+  var stackEl = document.querySelector('.stack');
 
   var ticking = false;
   var onScroll = function () {
@@ -191,6 +193,16 @@
         var p = (vh * 0.85 - r.top) / (r.height + vh * 0.3);
         var lit = Math.round(Math.min(1, Math.max(0, p)) * words.length);
         for (var i = 0; i < words.length; i++) words[i].classList.toggle('lit', i < lit);
+      }
+
+      if (stackEl) {
+        var sr = stackEl.getBoundingClientRect();
+        root.classList.toggle('in-stack', sr.top <= 1 && sr.bottom >= vh - 1);
+      }
+
+      if (!reduce && backdrop) {
+        var br = backdrop.parentNode.getBoundingClientRect();
+        if (br.bottom > 0 && br.top < vh) backdrop.style.setProperty('--py', ((br.top + br.height / 2 - vh / 2) * -0.22).toFixed(1) + 'px');
       }
 
       if (!reduce) {
