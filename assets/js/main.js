@@ -3,52 +3,48 @@
 (function () {
   'use strict';
 
-  var body = document.body;
+  var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasIO = 'IntersectionObserver' in window;
+  var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
 
   /* =========================================================
-     1. Videogruß als Story
+     1. Videogruß: öffnet sich als Story über der Seite
      ========================================================= */
-  var story = document.querySelector('.story');
-  if (story) {
-    var video = story.querySelector('video');
-    var bars = Array.prototype.slice.call(story.querySelectorAll('.story-bars span'));
-    var nameEl = story.querySelector('.story-name');
-    var avatar = story.querySelector('.story-avatar');
-    var tap = story.querySelector('.story-tap');
-    var soundBtn = story.querySelector('.tool-sound');
-    var fullBtn = story.querySelector('.tool-full');
-    var errorBox = story.querySelector('.story-error');
-    var ctas = document.querySelectorAll('.cta-play');
+  var player = document.getElementById('player');
+  if (player) {
+    var video = player.querySelector('video');
+    var box = player.querySelector('.player-box');
+    var bars = player.querySelectorAll('.story-bars span');
+    var nameEl = player.querySelector('.story-name');
+    var avatar = player.querySelector('.story-avatar');
+    var tap = player.querySelector('.story-tap');
+    var soundBtn = player.querySelector('.tool-sound');
+    var closeBtn = player.querySelector('.tool-close');
+    var errorBox = player.querySelector('.story-error');
     var SPLIT = 18; // ab hier spricht Aaron Schicht
     var speakers = [
       { name: 'Karl Josef Linden', img: 'assets/img/karl-josef.jpg' },
       { name: 'Aaron Schicht', img: 'assets/img/aaron.jpg' }
     ];
-    var current = 0;
-    var raf = 0;
+    var current = 0, raf = 0, opener = null;
 
-    // Mit JavaScript übernehmen wir die Steuerung; ohne JavaScript bleiben die normalen Video-Bedienelemente.
+    // Mit JavaScript übernehmen wir die Steuerung; ohne bleiben die normalen Video-Bedienelemente.
     video.controls = false;
 
     var setState = function (s) {
-      story.setAttribute('data-state', s);
-      body.classList.toggle('is-playing', s === 'playing');
-      body.classList.toggle('is-paused', s === 'paused');
+      player.setAttribute('data-state', s);
       tap.setAttribute('aria-label', s === 'playing' ? 'Videogruß anhalten' : 'Videogruß weiter abspielen');
     };
-
     var setSpeaker = function (i) {
       if (i === current) return;
       current = i;
       nameEl.textContent = speakers[i].name;
       avatar.src = speakers[i].img;
     };
-
     var paint = function () {
       var t = video.currentTime || 0;
-      bars.forEach(function (bar) {
+      each(bars, function (bar) {
         var from = +bar.dataset.from, to = +bar.dataset.to;
         var p = Math.min(1, Math.max(0, (t - from) / (to - from)));
         bar.firstElementChild.style.transform = 'scaleX(' + p + ')';
@@ -57,97 +53,90 @@
     };
     var loop = function () { paint(); raf = requestAnimationFrame(loop); };
 
-    var start = function () {
+    var showError = function () { setState('paused'); errorBox.hidden = false; };
+    var play = function () {
       errorBox.hidden = true;
-      video.muted = false;
-      soundBtn.setAttribute('aria-pressed', 'false');
-      soundBtn.setAttribute('aria-label', 'Ton aus');
       var p = video.play();
       setState('playing');
       if (p && p.catch) p.catch(function (err) {
         if (err && err.name === 'NotAllowedError') { setState('paused'); return; }
+        if (err && err.name === 'AbortError') return;
         showError();
       });
     };
 
-    var showError = function () {
+    var open = function (e) {
+      opener = e && e.currentTarget;
+      player.classList.add('is-open');
+      root.classList.add('player-open');
+      video.muted = false;
+      soundBtn.setAttribute('aria-pressed', 'false');
+      soundBtn.setAttribute('aria-label', 'Ton aus');
+      play();
+      closeBtn.focus({ preventScroll: true });
+    };
+    var close = function () {
+      video.pause();
+      player.classList.remove('is-open');
+      root.classList.remove('player-open');
+      if (opener) opener.focus({ preventScroll: true });
+    };
+    var reset = function () {
+      video.currentTime = 0;
+      each(bars, function (bar) { bar.firstElementChild.style.transform = 'scaleX(0)'; });
+      setSpeaker(0);
       setState('idle');
-      errorBox.hidden = false;
     };
 
-    Array.prototype.forEach.call(ctas, function (b) { b.addEventListener('click', start); });
-    // Auch das Vorschaubild selbst lässt sich antippen
-    video.addEventListener('click', function () { if (story.getAttribute('data-state') === 'idle') start(); });
-    tap.addEventListener('click', function () { video.paused ? video.play() : video.pause(); });
-
-    soundBtn.addEventListener('click', function (e) {
-      e.stopPropagation();
+    each(document.querySelectorAll('[data-play]'), function (b) { b.addEventListener('click', open); });
+    tap.addEventListener('click', function () { video.paused ? play() : video.pause(); });
+    closeBtn.addEventListener('click', close);
+    soundBtn.addEventListener('click', function () {
       video.muted = !video.muted;
       soundBtn.setAttribute('aria-pressed', String(video.muted));
       soundBtn.setAttribute('aria-label', video.muted ? 'Ton an' : 'Ton aus');
     });
-
-    fullBtn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      if (video.requestFullscreen) video.requestFullscreen().catch(function () {});
-      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen(); // iPhone
-    });
-    document.addEventListener('fullscreenchange', function () {
-      video.controls = document.fullscreenElement === video;
+    // Klick neben das Video (Desktop) oder Escape schließt
+    player.addEventListener('click', function (e) { if (!box.contains(e.target)) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (!player.classList.contains('is-open')) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      if (e.key === 'Tab') { // Fokus im Fenster halten
+        var f = [tap, soundBtn, closeBtn], i = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+      }
     });
 
     video.addEventListener('play', function () { setState('playing'); cancelAnimationFrame(raf); loop(); });
     video.addEventListener('pause', function () { cancelAnimationFrame(raf); paint(); if (!video.ended) setState('paused'); });
-    video.addEventListener('ended', function () {
-      cancelAnimationFrame(raf);
-      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
-      if (video.webkitDisplayingFullscreen && video.webkitExitFullscreen) video.webkitExitFullscreen();
-      video.load(); // zurück zum Vorschaubild
-      bars.forEach(function (bar) { bar.firstElementChild.style.transform = 'scaleX(0)'; });
-      setSpeaker(0);
-      setState('idle');
-      Array.prototype.forEach.call(ctas, function (b) {
-        b.querySelector('b').textContent = 'Noch einmal ansehen';
-        b.setAttribute('aria-label', 'Videogruß noch einmal abspielen, mit Ton, 33 Sekunden');
-      });
-    });
     video.addEventListener('seeked', paint);
-    video.addEventListener('timeupdate', function () { if (video.paused) paint(); });
+    video.addEventListener('ended', function () { cancelAnimationFrame(raf); close(); reset(); });
     video.addEventListener('error', showError, true);
     var source = video.querySelector('source');
     if (source) source.addEventListener('error', showError);
-
-    // Wer weiterscrollt, während das Video läuft, hält es an
-    if (hasIO) {
-      new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          var fs = document.fullscreenElement || video.webkitDisplayingFullscreen;
-          if (!e.isIntersecting && !video.paused && !fs) video.pause();
-        });
-      }, { threshold: 0.35 }).observe(story);
-    }
   }
 
   /* =========================================================
-     2. Kopfleiste und schwebende Kontaktleiste
+     2. Kopfleiste: nach dem Header wird aus „Anrufen“ „Kontakt speichern“.
+        Schwebende Leiste unten: nach dem Header, nicht über den Kontaktkacheln.
      ========================================================= */
   var topbar = document.querySelector('.topbar');
   var dock = document.querySelector('.dock');
   var hero = document.querySelector('.hero');
-  var tiles = document.querySelector('.tiles');
-  var foot = document.querySelector('.foot');
-
-  if (dock && hasIO) {
-    var seen = { hero: true, end: false };
-    var endSet = new Set();
-    var upd = function () { dock.classList.toggle('is-on', !seen.hero && !seen.end); };
-    if (hero) new IntersectionObserver(function (es) { seen.hero = es[0].isIntersecting; upd(); }, { threshold: 0.15 }).observe(hero);
+  var seen = { hero: true, end: false };
+  var endSet = new Set();
+  var upd = function () {
+    if (topbar) topbar.classList.toggle('is-past', !seen.hero);
+    if (dock) dock.classList.toggle('is-on', !seen.hero && !seen.end);
+  };
+  if (hasIO) {
+    if (hero) new IntersectionObserver(function (es) { seen.hero = es[0].isIntersecting; upd(); }, { threshold: 0.12 }).observe(hero);
     var endIo = new IntersectionObserver(function (es) {
       es.forEach(function (e) { e.isIntersecting ? endSet.add(e.target) : endSet.delete(e.target); });
       seen.end = endSet.size > 0; upd();
     }, { threshold: 0.2 });
-    if (tiles) endIo.observe(tiles);
-    if (foot) endIo.observe(foot);
+    each(document.querySelectorAll('.tiles, .foot'), function (el) { endIo.observe(el); });
   } else if (dock) {
     dock.classList.add('is-on');
   }
@@ -160,29 +149,13 @@
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -10% 0px' });
-    Array.prototype.forEach.call(reveals, function (el) { io.observe(el); });
+    each(reveals, function (el) { io.observe(el); });
   } else {
-    Array.prototype.forEach.call(reveals, function (el) { el.classList.add('is-in'); });
+    each(reveals, function (el) { el.classList.add('is-in'); });
   }
 
   /* =========================================================
-     4. Team-Karussell: Punkte zeigen die aktuelle Karte
-     ========================================================= */
-  var cards = document.querySelector('.cards');
-  var dots = document.querySelectorAll('.dots i');
-  if (cards && dots.length) {
-    var setDot = function () {
-      var first = cards.children[0];
-      var step = first.getBoundingClientRect().width + parseFloat(getComputedStyle(cards).columnGap || 14);
-      var i = Math.round(cards.scrollLeft / step);
-      Array.prototype.forEach.call(dots, function (d, k) { d.classList.toggle('on', k === Math.min(i, dots.length - 1)); });
-    };
-    cards.addEventListener('scroll', function () { requestAnimationFrame(setDot); }, { passive: true });
-    setDot();
-  }
-
-  /* =========================================================
-     5. Zitat: Wörter hellen sich beim Scrollen auf
+     4. Zitat: Wörter hellen sich beim Scrollen auf
      ========================================================= */
   var quote = document.querySelector('.words');
   var words = [];
@@ -200,11 +173,10 @@
   }
 
   /* =========================================================
-     6. Leichte Parallaxe im Teamfoto
+     5. Personen-Karten: die untere tritt zurück, wenn die nächste darüber gleitet
      ========================================================= */
-  var para = reduce ? null : document.querySelector('.parallax');
+  var persons = Array.prototype.slice.call(document.querySelectorAll('.person'));
 
-  /* Ein gemeinsamer Scroll-Takt für Kopfleiste, Zitat und Parallaxe */
   var ticking = false;
   var onScroll = function () {
     if (ticking) return;
@@ -221,11 +193,11 @@
         for (var i = 0; i < words.length; i++) words[i].classList.toggle('lit', i < lit);
       }
 
-      if (para) {
-        var f = para.parentElement.getBoundingClientRect();
-        if (f.bottom > 0 && f.top < vh) {
-          var off = ((f.top + f.height / 2) - vh / 2) / vh; // -1 … 1
-          para.style.transform = 'translate3d(0,' + (-8 - off * 7).toFixed(2) + '%,0)';
+      if (!reduce) {
+        for (var k = 0; k < persons.length - 1; k++) {
+          var top = persons[k + 1].getBoundingClientRect().top;
+          var q = Math.min(1, Math.max(0, 1 - top / vh));
+          persons[k].firstElementChild.style.setProperty('--p', q.toFixed(3));
         }
       }
     });

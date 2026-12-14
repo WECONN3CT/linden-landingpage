@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0B0B0B">
 <meta property="og:site_name" content="Schornsteinfeger Linden">
 <meta property="og:title" content="Ihr Schornsteinfeger sagt Danke.">
-<meta property="og:description" content="Unser Videogruß. Karl Josef Linden verabschiedet sich, Aaron Schicht stellt sich Ihnen vor.">
+<meta property="og:description" content="Zum 01.01.2027 übergibt Karl Josef Linden seinen Betrieb an Aaron Schicht. Unser Videogruß an Sie.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://linden.weconn3ct.de/">
 <meta property="og:image" content="https://linden.weconn3ct.de/assets/img/og-bild.jpg">
@@ -17,7 +17,8 @@
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/video/videogruss-poster.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="assets/img/header-mobil.jpg" as="image" media="(max-width: 759px)" fetchpriority="high">
+<link rel="preload" href="assets/img/header.jpg" as="image" media="(min-width: 760px)" fetchpriority="high">
 <link rel="stylesheet" href="assets/css/style.css">
 <script>document.documentElement.classList.add('js')</script>
 <script src="assets/js/main.js" defer></script>
@@ -30,124 +31,133 @@
     <img src="assets/img/zunftzeichen-gold.png" width="600" height="600" alt="">
     <span class="wordmark"><small>Schornsteinfeger</small><b>Linden</b></span>
   </a>
-  <a class="topbar-call" href="tel:+491609707413" aria-label="Anrufen: 0160 9707413">
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
-    <span>Anrufen</span>
-  </a>
+  <div class="topbar-actions">
+    <a class="topbar-btn topbar-call" href="tel:+491609707413" aria-label="Anrufen: 0160 9707413">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>
+      <span>Anrufen</span>
+    </a>
+    <a class="topbar-btn topbar-save" href="aaron-schicht.vcf" aria-label="Kontakt von Aaron Schicht im Handy speichern">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm-8 8c0-3.3 3.6-6 8-6 1.1 0 2.1.2 3 .5V20zm17-6h2v3h3v2h-3v3h-2v-3h-3v-2h3z" fill="currentColor"/></svg>
+      <span>Kontakt speichern</span>
+    </a>
+  </div>
 </header>
 
-<section class="hero" id="top" aria-label="Videogruß">
-  <div class="story" data-state="idle">
-    <video id="videogruss" controls playsinline preload="none" poster="assets/video/videogruss-poster.jpg" aria-label="Videogruß von Karl Josef Linden und Aaron Schicht">
-      <source src="assets/video/videogruss.mp4" type="video/mp4">
-    </video>
-
-    <div class="story-ui" aria-hidden="true">
-      <div class="story-bars"><span data-from="0" data-to="18"><i></i></span><span data-from="18" data-to="33"><i></i></span></div>
-      <div class="story-head">
-        <img class="story-avatar" src="assets/img/karl-josef.jpg" width="800" height="1000" alt="">
-        <p><b class="story-name">Karl Josef Linden</b><small>Videogruß</small></p>
-      </div>
-    </div>
-
-    <div class="story-tools">
-      <button class="tool tool-sound" type="button" aria-label="Ton aus" aria-pressed="false">
-        <svg class="i-on" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" fill="currentColor"/></svg>
-        <svg class="i-off" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z" fill="currentColor"/></svg>
-      </button>
-      <button class="tool tool-full" type="button" aria-label="Vollbild">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9V4h5v2H6v3zm11-5h5v5h-2V6h-3zM6 15v3h3v2H4v-5zm12 3v-3h2v5h-5v-2z" fill="currentColor"/></svg>
-      </button>
-    </div>
-
-    <button class="story-tap" type="button" aria-label="Videogruß abspielen, mit Ton, 33 Sekunden">
-      <span class="story-pause" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
-    </button>
-    <p class="story-error" hidden>Das Video lässt sich gerade nicht laden. Bitte versuchen Sie es später noch einmal.</p>
-  </div>
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <picture class="hero-media">
+    <source media="(max-width: 759px)" srcset="assets/img/header-mobil.jpg">
+    <img src="assets/img/header.jpg" width="2000" height="1333" alt="Aaron Schicht und Karl Josef Linden in Schornsteinfegerkluft mit Zylinder vor einem Weihnachtsbaum" fetchpriority="high">
+  </picture>
 
   <div class="hero-copy">
-    <p class="chip"><span class="dot" aria-hidden="true"></span>Betriebsübergabe zum 01.01.2027</p>
-    <h1>Ihr <span class="nw">Schornsteinfeger</span> sagt <span class="shine">Danke.</span></h1>
-    <p class="hero-sub"><b>Unser Videogruß.</b> Karl Josef Linden verabschiedet sich, Aaron Schicht stellt sich Ihnen vor.</p>
-    <button class="cta-play" type="button" aria-label="Videogruß abspielen, mit Ton, 33 Sekunden">
+    <h1 id="hero-h"><span class="l1">Ihr Schornsteinfeger</span> <span class="l2">sagt <em class="shine">Danke.</em></span></h1>
+    <p class="hero-sub">Zum 01.01.2027 übergibt Karl Josef Linden seinen Betrieb an <b>Aaron&nbsp;Schicht</b>.</p>
+    <button class="cta-play" type="button" data-play aria-haspopup="dialog" aria-controls="player">
       <span class="cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
-      <span class="cta-text"><b>Videogruß ansehen</b><small>0:33 · mit Ton</small></span>
+      <span class="cta-text">Videogruß ansehen</span>
     </button>
   </div>
 
+  <p class="hero-caption" aria-hidden="true"><span>Aaron Schicht</span><span>Karl Josef Linden</span></p>
   <a class="scroll-cue" href="#danke" aria-label="Weiter nach unten"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 16.5 5 9.5l1.4-1.4 5.6 5.6 5.6-5.6L19 9.5z" fill="currentColor"/></svg></a>
 </section>
 
 <main>
 
-<section class="intro" id="danke" aria-label="Einleitung">
-  <div class="wrap">
-    <p class="statement reveal"><strong>Karl Josef Linden</strong> sagt nach <em>31&nbsp;Jahren</em> Danke und geht in den Ruhestand. <strong>Aaron Schicht</strong> übernimmt den Betrieb ab <em>01.01.2027</em> und freut sich auf die Zusammenarbeit.</p>
-    <figure class="wide reveal">
-      <img class="parallax" src="assets/img/hero.jpg" width="2000" height="1333" alt="Timo Tschauner, Karl Josef Linden und Aaron Schicht in Schornsteinfegerkluft mit Zylinder" loading="lazy">
-    </figure>
+<section class="greeting" id="danke" aria-labelledby="gruss-h">
+  <div class="wrap greeting-grid">
+    <div class="greeting-text">
+      <p class="eyebrow reveal">Unser Videogruß</p>
+      <h2 id="gruss-h" class="reveal">Ein Abschied. <span class="muted">Und ein Hallo.</span></h2>
+      <p class="statement reveal"><strong>Karl Josef Linden</strong> sagt nach <em>31&nbsp;Jahren</em> Danke und geht in den Ruhestand. <strong>Aaron Schicht</strong> übernimmt den Betrieb ab <em>01.01.2027</em> und freut sich auf die Zusammenarbeit.</p>
+      <p class="greeting-hint reveal">Im Video verabschiedet sich Karl Josef Linden persönlich, danach stellt sich Aaron Schicht Ihnen vor. Am besten mit Ton.</p>
+    </div>
+
+    <div class="greeting-media">
+      <button class="video-card reveal" type="button" data-play aria-haspopup="dialog" aria-controls="player" aria-label="Videogruß abspielen, mit Ton">
+        <img src="assets/video/videogruss-poster.jpg" width="1080" height="1920" alt="" loading="lazy">
+        <span class="video-badge"><span class="rec" aria-hidden="true"></span>Videogruß</span>
+        <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+        <span class="video-label"><b>Videogruß ansehen</b><small>Karl Josef Linden &amp; Aaron Schicht</small></span>
+      </button>
+
+      <!-- Der Player: ohne JavaScript ein normales Video an dieser Stelle, mit JavaScript ein Fenster über der Seite -->
+      <div class="player" id="player" data-state="idle" role="dialog" aria-modal="true" aria-label="Videogruß von Karl Josef Linden und Aaron Schicht">
+        <div class="player-box">
+          <video id="videogruss" controls playsinline preload="none" poster="assets/video/videogruss-poster.jpg" aria-label="Videogruß von Karl Josef Linden und Aaron Schicht">
+            <source src="assets/video/videogruss.mp4" type="video/mp4">
+          </video>
+          <div class="story-ui" aria-hidden="true">
+            <div class="story-bars"><span data-from="0" data-to="18"><i></i></span><span data-from="18" data-to="33"><i></i></span></div>
+            <div class="story-head">
+              <img class="story-avatar" src="assets/img/karl-josef.jpg" width="800" height="1000" alt="">
+              <p><b class="story-name">Karl Josef Linden</b><small>Videogruß</small></p>
+            </div>
+          </div>
+          <div class="story-tools">
+            <button class="tool tool-sound" type="button" aria-label="Ton aus" aria-pressed="false">
+              <svg class="i-on" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" fill="currentColor"/></svg>
+              <svg class="i-off" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z" fill="currentColor"/></svg>
+            </button>
+            <button class="tool tool-close" type="button" aria-label="Video schließen">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z" fill="currentColor"/></svg>
+            </button>
+          </div>
+          <button class="story-tap" type="button" aria-label="Videogruß anhalten">
+            <span class="story-pause" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+          </button>
+          <p class="story-error" hidden>Das Video lässt sich gerade nicht laden. Bitte versuchen Sie es später noch einmal.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="team" aria-labelledby="team-h">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2 id="team-h">Ab 01.01.2027 <span class="muted">für Sie da.</span></h2>
-    </div>
+<section class="people" aria-labelledby="people-h">
+  <div class="wrap people-head">
+    <p class="eyebrow reveal">Die Menschen dahinter</p>
+    <h2 id="people-h" class="reveal">Drei Gesichter. <span class="muted">Ein Betrieb.</span></h2>
   </div>
-  <div class="cards" tabindex="0" aria-label="Team, zum Blättern wischen">
-    <article class="member reveal">
-      <figure><img src="assets/img/karl-josef.jpg" width="800" height="1000" alt="Karl Josef Linden" loading="lazy"></figure>
-      <span class="year" aria-hidden="true">1996</span>
-      <div class="member-body">
-        <p class="tag tag-gold">Ruhestand ab 2027</p>
-        <h3>Karl Josef Linden</h3>
-        <p>Ihr Schornsteinfeger seit 1996 sagt Danke.</p>
-      </div>
-    </article>
-    <article class="member reveal">
-      <figure><img src="assets/img/aaron.jpg" width="800" height="1000" alt="Aaron Schicht" loading="lazy"></figure>
-      <span class="year" aria-hidden="true">2027</span>
-      <div class="member-body">
-        <p class="tag">Neu ab 01.01.2027</p>
-        <h3>Aaron Schicht</h3>
-        <p>Führt den Betrieb weiter und freut sich auf die Zusammenarbeit.</p>
-      </div>
-    </article>
-    <article class="member reveal">
-      <figure><img src="assets/img/timo.jpg" width="800" height="1000" alt="Timo Tschauner" loading="lazy"></figure>
-      <span class="year" aria-hidden="true">2009</span>
-      <div class="member-body">
-        <p class="tag">Bleibt für Sie da</p>
-        <h3>Timo Tschauner</h3>
-        <p>Seit 2009 freundlich, zuverlässig und pünktlich.</p>
-      </div>
-    </article>
-  </div>
-  <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
-</section>
 
-<section class="change" aria-labelledby="change-h">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <h2 id="change-h">Was ändert sich <span class="muted">für Sie?</span></h2>
-    </div>
-    <div class="facts">
-      <div class="fact reveal">
-        <span class="fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M7 3h2v2h6V3h2v2h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2zm-2 6v10h14V9zm2 2h4v4H7z" fill="currentColor"/></svg></span>
-        <p>Zum 01.01.2027 übergibt Karl Josef Linden seinen Betrieb an Aaron Schicht.</p>
+  <div class="stack">
+    <article class="person">
+      <div class="person-card">
+        <img class="person-bg" src="assets/img/person-linden.jpg" width="1000" height="1500" alt="" loading="lazy" aria-hidden="true">
+        <figure class="person-photo"><img src="assets/img/person-linden.jpg" width="1000" height="1500" alt="Karl Josef Linden zieht lächelnd seinen Zylinder" loading="lazy"></figure>
+        <span class="person-year" aria-hidden="true">1996</span>
+        <div class="person-info">
+          <p class="person-meta"><span class="tag tag-gold">Ruhestand ab 2027</span><span class="person-count">01 / 03</span></p>
+          <h3>Karl Josef Linden</h3>
+          <p>Ihr Schornsteinfeger seit 1996 sagt Danke und geht in den Ruhestand.</p>
+        </div>
       </div>
-      <div class="fact reveal">
-        <span class="fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5zM10.6 17.4l5.7-5.7-1.4-1.4-4.3 4.3-2-2-1.4 1.4z" fill="currentColor"/></svg></span>
-        <p>Ihre bestehenden Verträge für Kehr- und Messarbeiten behalten ihre Gültigkeit und laufen unverändert weiter.</p>
+    </article>
+
+    <article class="person">
+      <div class="person-card">
+        <img class="person-bg" src="assets/img/person-aaron.jpg" width="1000" height="1500" alt="" loading="lazy" aria-hidden="true">
+        <figure class="person-photo"><img src="assets/img/person-aaron.jpg" width="1000" height="1500" alt="Aaron Schicht in Schornsteinfegerkluft mit Zylinder" loading="lazy"></figure>
+        <span class="person-year" aria-hidden="true">2027</span>
+        <div class="person-info">
+          <p class="person-meta"><span class="tag">Neu ab 01.01.2027</span><span class="person-count">02 / 03</span></p>
+          <h3>Aaron Schicht</h3>
+          <p>Übernimmt den Betrieb ab 01.01.2027 und freut sich auf die Zusammenarbeit.</p>
+        </div>
       </div>
-      <div class="fact reveal">
-        <span class="fact-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M9 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm8 0a3 3 0 1 1 0-6 3 3 0 0 1 0 6zM1 20c0-3.3 3.6-6 8-6s8 2.7 8 6v1H1zm17.6 1v-1c0-1.7-.7-3.3-1.9-4.6 3.5.3 6.3 2.2 6.3 4.6v1z" fill="currentColor"/></svg></span>
-        <p>Aaron Schicht und Timo Tschauner sind weiter für Sie da.</p>
+    </article>
+
+    <article class="person">
+      <div class="person-card">
+        <img class="person-bg" src="assets/img/person-timo.jpg" width="1000" height="1500" alt="" loading="lazy" aria-hidden="true">
+        <figure class="person-photo"><img src="assets/img/person-timo.jpg" width="1000" height="1500" alt="Timo Tschauner in Schornsteinfegerkluft mit Zylinder" loading="lazy"></figure>
+        <span class="person-year" aria-hidden="true">2009</span>
+        <div class="person-info">
+          <p class="person-meta"><span class="tag">Das bekannte Gesicht</span><span class="person-count">03 / 03</span></p>
+          <h3>Timo Tschauner</h3>
+          <p>Bleibt für Sie da. Seit 2009 freundlich, zuverlässig und pünktlich.</p>
+        </div>
       </div>
-    </div>
-    <p class="promise reveal"><span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6 11-11-1.4-1.4z" fill="currentColor"/></svg></span>Für Sie bleibt alles wie&nbsp;gewohnt.</p>
+    </article>
   </div>
 </section>
 
@@ -166,21 +176,67 @@
   </div>
 </section>
 
+<section class="change" aria-labelledby="change-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow reveal">Kurz erklärt</p>
+      <h2 id="change-h" class="reveal">Was ändert sich <span class="muted">für Sie?</span></h2>
+    </div>
+
+    <div class="bento">
+      <div class="b b-date reveal">
+        <p class="b-label">Stichtag</p>
+        <p class="b-big" aria-hidden="true">01.01.<br>2027</p>
+        <ol class="handover" aria-label="Übergabe">
+          <li><img src="assets/img/karl-josef.jpg" width="800" height="1000" alt="" loading="lazy"><span><b>Karl Josef Linden</b><small>bis 31.12.2026</small></span></li>
+          <li class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 4v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+          <li><img src="assets/img/aaron.jpg" width="800" height="1000" alt="" loading="lazy"><span><b>Aaron Schicht</b><small>ab 01.01.2027</small></span></li>
+        </ol>
+        <p class="b-text">Zum 01.01.2027 übergibt Karl Josef Linden seinen Betrieb an Aaron Schicht.</p>
+      </div>
+
+      <div class="b b-contract reveal">
+        <span class="b-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5zM10.6 17.4l5.7-5.7-1.4-1.4-4.3 4.3-2-2-1.4 1.4z" fill="currentColor"/></svg></span>
+        <h3>Ihre Verträge laufen weiter.</h3>
+        <p class="b-text">Ihre bestehenden Verträge für Kehr- und Messarbeiten behalten ihre Gültigkeit und laufen unverändert weiter.</p>
+      </div>
+
+      <div class="b b-team reveal">
+        <span class="faces" aria-hidden="true"><img src="assets/img/aaron.jpg" width="800" height="1000" alt="" loading="lazy"><img src="assets/img/timo.jpg" width="800" height="1000" alt="" loading="lazy"></span>
+        <h3>Vertraute Ansprechpartner.</h3>
+        <p class="b-text">Aaron Schicht und Timo Tschauner sind weiter für Sie da.</p>
+      </div>
+
+      <div class="b b-promise reveal">
+        <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6 11-11-1.4-1.4z" fill="currentColor"/></svg></span>
+        <p>Für Sie bleibt alles wie&nbsp;gewohnt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="contact" id="kontakt" aria-labelledby="kontakt-h">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <h2 id="kontakt-h">So erreichen <span class="muted">Sie uns.</span></h2>
+    <div class="sec-head">
+      <p class="eyebrow reveal">Kontakt</p>
+      <h2 id="kontakt-h" class="reveal">So erreichen <span class="muted">Sie uns.</span></h2>
+      <p class="sec-lead reveal">Fragen zu Terminen oder zu Ihrem Vertrag? Rufen Sie an oder schreiben Sie eine E-Mail. Am einfachsten speichern Sie den Kontakt gleich in Ihrem Handy.</p>
     </div>
     <div class="tiles">
       <a class="tile tile-call reveal" href="tel:+491609707413">
         <span class="tile-top"><span class="tile-ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg></span>Telefon</span>
-        <b>0160 9707413</b>
+        <b>0160&nbsp;9707413</b>
         <span class="tile-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
       <a class="tile tile-mail reveal" href="mailto:info@schornstein-bonn.de">
         <span class="tile-top"><span class="tile-ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v.4l8 5 8-5V7zm16 2.75-8 5-8-5V17h16z" fill="currentColor"/></svg></span>E-Mail</span>
         <b>info@schornstein-bonn.de</b>
         <span class="tile-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="tile tile-save reveal" href="aaron-schicht.vcf">
+        <span class="tile-top"><img class="tile-face" src="assets/img/aaron-kontakt.jpg" width="256" height="256" alt="" loading="lazy">Kontakt speichern</span>
+        <b>Aaron Schicht <span>ins Handy</span></b>
+        <span class="tile-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
     </div>
   </div>
@@ -189,7 +245,7 @@
 </main>
 
 <footer class="foot">
-  <p class="bigmark wrap" aria-hidden="true"><span>Schornsteinfeger</span><span>Linden</span></p>
+  <p class="bigline wrap" aria-hidden="true"><span>Danke für</span> <span>31 Jahre.</span></p>
   <div class="wrap">
     <p><img src="assets/img/zunftzeichen-gold.png" width="600" height="600" alt="">Diese Seite stellt die WECONN3CT GmbH bereit.</p>
     <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
