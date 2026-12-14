@@ -263,13 +263,16 @@ h2 .muted,h3 .muted{display:block;color:var(--gold)}
 .b h3{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.03em;margin:18px 0 10px}
 .b-text{color:var(--soft);font-size:16.5px;line-height:1.5}
 .b-label{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.b-date{container-type:inline-size;--big-k:15.5;background:radial-gradient(120% 90% at 100% 0%,rgba(232,195,106,.18),transparent 60%),var(--s1)}
-.b-big{margin:8px 0 24px;font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:min(var(--big-k) * 1cqi,76px);white-space:nowrap;line-height:.84;letter-spacing:-.005em;
+.b-date,.b-contract{text-align:center}
+.b-contract .b-ic{margin-inline:auto}
+.b-date{container-type:inline-size;--big-k:12.5;background:radial-gradient(120% 90% at 100% 0%,rgba(232,195,106,.18),transparent 60%),var(--s1)}
+.b-big{margin:8px 0 24px;font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:min(var(--big-k) * 1cqi,60px);white-space:nowrap;line-height:.84;letter-spacing:-.005em;
   background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#B58E3E);-webkit-background-clip:text;background-clip:text;color:transparent}
-.handover{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:6px}
+.handover{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:6px;justify-content:center;text-align:left}
 .handover li{display:flex;align-items:center;gap:12px}
 .handover img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:1.5px solid var(--line2)}
-.handover li:last-child img{border-color:var(--gold)}
+.handover li.new img{border-color:var(--gold)}
+.handover .plus{padding-left:16px;font-size:20px;font-weight:600;line-height:1;color:var(--muted)}
 .handover span{display:grid;line-height:1.25}
 .handover b{font-size:16px}
 .handover small{font-size:13.5px;color:var(--muted)}
