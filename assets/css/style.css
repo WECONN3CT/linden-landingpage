@@ -42,10 +42,11 @@ button{font:inherit;color:inherit}
 .topbar.is-solid{background:rgba(11,11,11,.72);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
 .is-playing .topbar,.is-paused .topbar{opacity:0;transform:translateY(-100%);pointer-events:none}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:13px;color:var(--soft)}
-.brand img{width:30px;height:30px}
+.brand img{width:34px;height:34px}
+.wordmark{display:grid;line-height:1;text-transform:uppercase;font-family:var(--num);font-weight:800}
+.wordmark small{font-size:11.5px;letter-spacing:.2em;color:var(--gold)}
+.wordmark b{font-size:21px;letter-spacing:.14em;color:var(--ink);font-weight:800;margin-top:2px}
 .brand b{color:var(--ink);font-weight:600}
-.brand span{display:none}
-.legal-page .brand span{display:inline}
 .topbar-call{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:600;
   background:rgba(255,255,255,.08);border:1px solid var(--line2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background-color .2s ease}
 .topbar-call:hover{background:rgba(255,255,255,.14)}
@@ -219,7 +220,7 @@ button{font:inherit;color:inherit}
 @media (min-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.tile{padding:32px;min-height:220px;align-content:space-between}}
 
 /* ---------- Fuß ---------- */
-.foot{border-top:1px solid var(--line);padding:22px 0 calc(96px + env(safe-area-inset-bottom));font-size:14px;color:var(--muted)}
+.foot{border-top:1px solid var(--line);padding:0 0 calc(96px + env(safe-area-inset-bottom));font-size:14px;color:var(--muted)}
 .foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px}
 .foot p{display:flex;align-items:center;gap:10px}
 .foot p img{width:22px;height:22px;opacity:.8}
@@ -227,6 +228,12 @@ button{font:inherit;color:inherit}
 .foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft);text-decoration:none}
 .foot a:hover{color:var(--gold)}
 @media (min-width:760px){.foot{padding-bottom:calc(22px + env(safe-area-inset-bottom))}}
+
+/* großer Schriftzug am Seitenende */
+.foot .bigmark{display:grid;margin-top:clamp(28px,5vw,56px);margin-bottom:clamp(24px,4vw,44px);font-family:var(--num);font-weight:800;text-transform:uppercase;line-height:.86;letter-spacing:-.005em;
+  font-size:min(calc((100vw - 2 * var(--pad)) / 7.4),158px);user-select:none}
+.bigmark span:first-child{color:transparent;-webkit-text-stroke:1.5px rgba(232,195,106,.55)}
+.bigmark span:last-child{background:linear-gradient(100deg,var(--gold),var(--gold2) 50%,#C9A24E);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* ---------- Schwebende Kontaktleiste (Handy) ---------- */
 .dock{position:fixed;z-index:60;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));width:max-content;margin-inline:auto;display:flex;gap:6px;padding:6px;border-radius:999px;
