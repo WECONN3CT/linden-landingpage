@@ -1,13 +1,12 @@
 BEGIN:VCARD
 VERSION:3.0
 N:;;;;
-FN:Schornsteinfegermeister Schicht
-ORG:Schornsteinfegermeister Schicht
+FN:Schornsteinfegerbetrieb Schicht
+ORG:Schornsteinfegerbetrieb Schicht
 X-ABShowAs:COMPANY
 TEL;TYPE=CELL,VOICE:+491609707413
 EMAIL;TYPE=INTERNET,WORK:info@schornstein-bonn.de
-NOTE:Schornsteinfegermeister Schicht\nAaron Schicht und Timo Tschauner\nIhr
-  Schornsteinfeger und Energieberater
+NOTE:Ihr Schornsteinfeger und Energieberater
 PHOTO;ENCODING=b;TYPE=JPEG:/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUG
  BgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2w
  BDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQk
